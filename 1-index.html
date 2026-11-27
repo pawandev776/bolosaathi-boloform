@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoloSaathi BoloForm - Bol kar form bharein</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">&#128483;</span>
+    <div>
+      <h1 class="brand-name">BoloSaathi <span class="brand-sub">BoloForm</span></h1>
+      <p class="brand-tag" data-i18n="tagline">Bol kar form bharein, apni bhasha mein</p>
+    </div>
+  </div>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button id="lang-hi" class="lang-btn active" type="button">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</button>
+    <button id="lang-en" class="lang-btn" type="button">English</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- Home: pick a service -->
+  <section id="screen-home" class="screen active">
+    <h2 class="screen-title" data-i18n="homeTitle">Kaunsa form bharna hai?</h2>
+    <p class="screen-note" data-i18n="homeNote">Ek seva chunein. Saathi aap se ek-ek kar ke sawaal poochega.</p>
+    <div id="scenario-list" class="scenario-list"></div>
+    <div class="safety-note">
+      <strong data-i18n="safetyTitle">Aapki suraksha:</strong>
+      <span data-i18n="safetyBody">BoloForm kabhi password, OTP ya paison ki jaankari nahi maangta. Har jawab sun kar confirm hota hai.</span>
+    </div>
+  </section>
+
+  <!-- Conversation -->
+  <section id="screen-chat" class="screen">
+    <div class="chat-head">
+      <button id="btn-home" class="btn btn-ghost" type="button" data-i18n="backHome">&#8592; Seva badlein</button>
+      <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+    </div>
+
+    <div id="chat-log" class="chat-log" aria-live="polite"></div>
+
+    <div id="mic-status" class="mic-status" data-i18n="micIdle">Mic dabayein aur boliye, ya neeche type karein</div>
+
+    <div class="input-row">
+      <button id="btn-mic" class="btn btn-mic" type="button" aria-label="Speak">
+        <span class="mic-icon" aria-hidden="true">&#127908;</span>
+        <span data-i18n="speakBtn">Boliye</span>
+      </button>
+      <input id="typed-input" class="typed-input" type="text" autocomplete="off"
+             data-i18n-placeholder="typePlaceholder" placeholder="Yahan type kar ke Enter dabayein">
+      <button id="btn-send" class="btn btn-primary" type="button" data-i18n="sendBtn">Bhejein</button>
+    </div>
+
+    <div class="command-row">
+      <button class="btn btn-cmd" type="button" data-cmd="repeat" data-i18n="cmdRepeat">Dobara sunayein</button>
+      <button class="btn btn-cmd" type="button" data-cmd="back" data-i18n="cmdBack">Pichhla sawaal</button>
+      <button class="btn btn-cmd" type="button" data-cmd="restart" data-i18n="cmdRestart">Shuru se</button>
+      <button class="btn btn-cmd" type="button" data-cmd="help" data-i18n="cmdHelp">Madad</button>
+    </div>
+  </section>
+
+  <!-- Summary / read-back -->
+  <section id="screen-summary" class="screen">
+    <h2 class="screen-title" data-i18n="summaryTitle">Kya ye jaankari sahi hai?</h2>
+    <div id="summary-list" class="summary-list"></div>
+    <div class="confirm-row">
+      <button id="btn-confirm-yes" class="btn btn-big btn-yes" type="button" data-i18n="confirmYes">Haan, submit karo</button>
+      <button id="btn-confirm-no" class="btn btn-big btn-no" type="button" data-i18n="confirmNo">Nahi, badlo</button>
+    </div>
+    <p class="screen-note" data-i18n="summaryVoice">Aap bol bhi sakte hain: "haan submit karo" ya "nahi".</p>
+  </section>
+
+  <!-- Done -->
+  <section id="screen-done" class="screen">
+    <div class="done-card">
+      <div class="done-tick" aria-hidden="true">&#10003;</div>
+      <h2 data-i18n="doneTitle">Form submit ho gaya!</h2>
+      <p data-i18n="doneRef">Aapka reference number:</p>
+      <div id="ref-id" class="ref-id"></div>
+      <p class="screen-note" data-i18n="doneNote">Ye demo hai - asli seva mein ye request adhikariyon tak pahunchti.</p>
+      <button id="btn-again" class="btn btn-primary" type="button" data-i18n="doneAgain">Doosra form bharein</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span data-i18n="footNote">BoloSaathi BoloForm - Build for Bharat prototype. Sab kuch aapke browser mein chalta hai.</span>
+</footer>
+
+<script src="scenarios.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
